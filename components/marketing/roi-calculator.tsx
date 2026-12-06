@@ -76,7 +76,7 @@ export function RoiCalculator() {
   const max = result ? Math.max(result.value, result.subscription, 1) : 1;
 
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] lg:grid-cols-[1.15fr_1fr]">
+    <div className="grid overflow-hidden rounded-[8px] bg-white shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] lg:grid-cols-[1.15fr_1fr]">
       <form className="space-y-7 p-6 sm:p-8" onSubmit={(e) => e.preventDefault()} aria-label="Value estimate" noValidate>
         <fieldset>
           <legend className={label}>Your business</legend>
@@ -86,7 +86,7 @@ export function RoiCalculator() {
                 key={k}
                 className={cn(
                   "relative flex min-h-10 cursor-pointer items-center justify-center rounded-md px-2 text-center text-[13.5px] font-medium leading-tight transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-500",
-                  k === preset ? "bg-white text-n-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
+                  k === preset ? "bg-white text-ink-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
                 )}
               >
                 <input
@@ -165,14 +165,14 @@ export function RoiCalculator() {
                 touch();
                 setV((p) => ({ ...p, activities: [...p.activities, { id: `custom-${Date.now()}`, label: "", hours: "0" }] }));
               }}
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-brand-700 hover:underline"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-brand-800 hover:underline"
             >
               <Plus className="size-4" aria-hidden="true" />Add an activity
             </button>
             <button
               type="button"
               onClick={() => setV((p) => roiFromPreset(preset, p))}
-              className="inline-flex items-center gap-1.5 text-[13.5px] text-n-600 hover:text-n-950"
+              className="inline-flex items-center gap-1.5 text-[13.5px] text-n-600 hover:text-ink-950"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />Reset activities
             </button>
@@ -219,21 +219,21 @@ export function RoiCalculator() {
 
         <div aria-live="polite" className="mt-5">
           <dl className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-white p-4 shadow-[0_0_0_1px_var(--n-150)]">
+            <div className="rounded-[8px] bg-white p-4 shadow-[0_0_0_1px_var(--n-150)]">
               <dt className="text-[13px] text-n-500">Hours recovered a month</dt>
-              <dd className="mt-1 text-[26px] font-semibold tracking-[-0.02em] text-n-950 tabular-nums">{hoursOnly ? formatHours(hoursOnly.recoveredHours) : "—"}</dd>
+              <dd className="mt-1 text-[26px] font-semibold tracking-[-0.02em] text-ink-950 tabular-nums">{hoursOnly ? formatHours(hoursOnly.recoveredHours) : "—"}</dd>
               {hoursOnly && <dd className="text-[12.5px] text-n-500">of {formatHours(hoursOnly.baselineHours)} at {v.reduction}%</dd>}
             </div>
-            <div className="rounded-xl bg-white p-4 shadow-[0_0_0_1px_var(--n-150)]">
+            <div className="rounded-[8px] bg-white p-4 shadow-[0_0_0_1px_var(--n-150)]">
               <dt className="text-[13px] text-n-500">Value of recovered time</dt>
-              <dd className="mt-1 text-[26px] font-semibold tracking-[-0.02em] text-n-950 tabular-nums">{result ? formatAmount(cur, result.value) : "—"}</dd>
+              <dd className="mt-1 text-[26px] font-semibold tracking-[-0.02em] text-ink-950 tabular-nums">{result ? formatAmount(cur, result.value) : "—"}</dd>
               <dd className="text-[12.5px] text-n-500">a month</dd>
             </div>
           </dl>
 
           {result ? (
             <>
-              <div className={cn("mt-3 rounded-xl p-5", result.monthlyNet >= 0 ? "bg-ink-900 text-white" : "bg-white shadow-[0_0_0_1px_var(--n-150)]")}>
+              <div className={cn("mt-3 rounded-[8px] p-5", result.monthlyNet >= 0 ? "bg-ink-900 text-white" : "bg-white shadow-[0_0_0_1px_var(--n-150)]")}>
                 <p className={cn("text-[13px]", result.monthlyNet >= 0 ? "text-brand-200" : "text-n-500")}>Net value a month, after subscription</p>
                 <p className={cn("mt-1 text-[34px] font-semibold tracking-[-0.03em] tabular-nums", result.monthlyNet >= 0 ? "text-white" : "text-bad")}>{formatAmount(cur, result.monthlyNet)}</p>
               </div>
@@ -267,7 +267,7 @@ export function RoiCalculator() {
               </dl>
             </>
           ) : (
-            <p className="mt-3 rounded-xl bg-white p-5 text-[14.5px] leading-6 text-n-600 shadow-[0_0_0_1px_var(--n-150)]">
+            <p className="mt-3 rounded-[8px] bg-white p-5 text-[14.5px] leading-6 text-n-600 shadow-[0_0_0_1px_var(--n-150)]">
               {moneyMissing
                 ? "Add your hourly staff cost and the monthly subscription from your quote to see the value, net and payback."
                 : "Check the highlighted fields to see the full estimate."}

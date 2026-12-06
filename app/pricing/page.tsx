@@ -65,7 +65,6 @@ export default function PricingPage() {
     <>
       {/* Header */}
       <section className="relative overflow-hidden pb-14 pt-14 sm:pt-20">
-        <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:radial-gradient(60%_70%_at_50%_0%,#000,transparent)]" />
         <div className="container-x relative">
           <SectionIntro
             as="h1"
@@ -87,7 +86,7 @@ export default function PricingPage() {
 
           <div className="mt-16 grid gap-10 border-t border-n-150 pt-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <h3 className="t-h3 text-n-950">How subscriptions are sized</h3>
+              <h3 className="t-h3 text-ink-950">How subscriptions are sized</h3>
               <p className="mt-3 text-[15px] leading-6 text-n-600">Built around how construction companies actually work together.</p>
               <ul className="mt-6 space-y-2 text-[13.5px] leading-5 text-n-500">
                 {pricingDisclosures.map((d) => <li key={d}>{d}</li>)}
@@ -96,7 +95,7 @@ export default function PricingPage() {
             <dl className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:col-span-8">
               {billingRules.map(({ t, d }) => (
                 <div key={t} className="border-l-2 border-brand-200 pl-5">
-                  <dt className="text-[15.5px] font-medium text-n-950">{t}</dt>
+                  <dt className="text-[15.5px] font-medium text-ink-950">{t}</dt>
                   <dd className="mt-1.5 text-[14.5px] leading-6 text-n-600">{d}</dd>
                 </div>              ))}
             </dl>
@@ -105,13 +104,13 @@ export default function PricingPage() {
       </section>
 
       {/* Plans */}
-      <section aria-labelledby="plans-title" className="border-t border-n-150 bg-white py-24">
+      <section aria-labelledby="plans-title" className="border-t border-n-150 bg-white section-y">
         <div className="container-x">
           <SectionIntro id="plans-title" eyebrow="Plans" title="Three plans. One connected platform." />
-          <div className="mt-12 grid overflow-hidden rounded-xl border border-n-200 bg-white md:grid-cols-3 md:divide-x md:divide-n-200 max-md:divide-y max-md:divide-n-200">
+          <div className="mt-12 grid overflow-hidden rounded-[8px] border border-n-200 bg-white md:grid-cols-3 md:divide-x md:divide-n-200 max-md:divide-y max-md:divide-n-200">
             {plans.map((p, i) => (
               <article key={p.id} id={`plan-${p.id}`} className={cn("flex scroll-mt-24 flex-col p-7 sm:p-8", i === 1 ? "bg-n-25" : "bg-white")}>
-                <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-n-950">{p.name}</h3>
+                <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-ink-950">{p.name}</h3>
                 <p className="mt-2 text-[15px] font-medium text-n-700">{p.forWhom}</p>
                 <PlanPrice plan={p.id} rateCards={cards} className="mt-6" />
                 <p className="mt-5 border-t border-n-150 pt-5 text-[14.5px] leading-6 text-n-600">{p.summary}</p>
@@ -130,13 +129,13 @@ export default function PricingPage() {
       </section>
 
       {/* Comparison */}
-      <section aria-labelledby="compare-title" className="py-24">
+      <section aria-labelledby="compare-title" className="section-y">
         <div className="container-x">
           <SectionIntro id="compare-title" eyebrow="Compare" title="What each plan includes." />
           <p className="mt-4 text-[13.5px] text-n-500">Scale includes everything in Core; Enterprise includes everything in Scale. Entitlements are confirmed in your order form.</p>
 
           {/* Desktop / tablet table — fully bordered */}
-          <div className="mt-10 hidden overflow-hidden rounded-xl border border-n-200 bg-white md:block">
+          <div className="mt-10 hidden overflow-hidden rounded-[8px] border border-n-200 bg-white md:block">
             <table className="w-full border-collapse text-left [&_td]:border [&_td]:border-n-150 [&_th]:border [&_th]:border-n-150">
               <caption className="sr-only">Plan comparison</caption>
               <thead>
@@ -144,7 +143,7 @@ export default function PricingPage() {
                   <th scope="col" className="w-[34%] border-t-0 border-l-0 px-5 py-4 align-bottom text-[13px] font-medium text-n-500">Capability</th>
                   {plans.map((p, i) => (
                     <th key={p.id} scope="col" className={cn("border-t-0 px-5 py-4 align-top", i === plans.length - 1 && "border-r-0")}>
-                      <span className="block text-[17px] font-semibold text-n-950">{p.name}</span>
+                      <span className="block text-[17px] font-semibold text-ink-950">{p.name}</span>
                       <PlanPrice plan={p.id} rateCards={cards} compact className="mt-1.5 font-normal" />
                     </th>
                   ))}
@@ -180,8 +179,8 @@ export default function PricingPage() {
           {/* Mobile: stacked per plan */}
           <div className="mt-8 space-y-4 md:hidden">
             {plans.map((p) => (
-              <details key={p.id} className="group rounded-xl border border-n-200 bg-white" open={p.id === "scale"}>
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 py-4 text-[16px] font-semibold text-n-950">
+              <details key={p.id} className="group rounded-[8px] border border-n-200 bg-white" open={p.id === "scale"}>
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 py-4 text-[16px] font-semibold text-ink-950">
                   {p.name}
                   <span className="text-[13px] font-normal text-n-500 group-open:hidden">Show</span>
                   <span className="hidden text-[13px] font-normal text-n-500 group-open:inline">Hide</span>
@@ -209,16 +208,16 @@ export default function PricingPage() {
       </section>
 
       {/* Separate charges */}
-      <section aria-labelledby="charges-title" className="border-y border-n-150 bg-white py-24">
+      <section aria-labelledby="charges-title" className="border-y border-n-150 bg-white section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>Clear about costs</Eyebrow>
-            <h2 id="charges-title" className="t-h3 mt-4 text-n-950">What sits outside your subscription.</h2>
+            <h2 id="charges-title" className="t-h3 mt-4 text-ink-950">What sits outside your subscription.</h2>
           </div>
-          <dl className="grid gap-px overflow-hidden rounded-xl bg-n-150 sm:grid-cols-2 lg:col-span-8">
+          <dl className="grid gap-px overflow-hidden rounded-[8px] bg-n-150 sm:grid-cols-2 lg:col-span-8">
             {separateCharges.map((c) => (
               <div key={c.title} className="bg-n-25 p-6">
-                <dt className="text-[16px] font-medium text-n-950">{c.title}</dt>
+                <dt className="text-[16px] font-medium text-ink-950">{c.title}</dt>
                 <dd className="mt-1.5 text-[14.5px] leading-6 text-n-600">{c.body}</dd>
               </div>
             ))}
@@ -227,18 +226,18 @@ export default function PricingPage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="pfaq-title" className="py-24">
+      <section aria-labelledby="pfaq-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>Questions</Eyebrow>
-            <h2 id="pfaq-title" className="t-h3 mt-4 text-n-950">Pricing questions.</h2>
+            <h2 id="pfaq-title" className="t-h3 mt-4 text-ink-950">Pricing questions.</h2>
             <p className="mt-4 text-[15px] leading-7 text-n-600">Running a larger or more complex organisation? Enterprise plans include advanced permissions, governance and integration support.</p>
             <LinkButton href="/demo?interest=enterprise" variant="secondary" arrow className="mt-6">Talk to us about Enterprise</LinkButton>
           </div>
           <div className="divide-y divide-n-150 border-y border-n-150 lg:col-span-8">
             {faqs.map((f) => (
               <details key={f.q} className="group">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-medium text-n-950 [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-medium text-ink-950 [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span aria-hidden="true" className="relative size-4 shrink-0 text-n-500 before:absolute before:left-0 before:top-1/2 before:h-px before:w-4 before:bg-current after:absolute after:left-1/2 after:top-0 after:h-4 after:w-px after:bg-current after:transition-transform group-open:after:scale-y-0" />
                 </summary>

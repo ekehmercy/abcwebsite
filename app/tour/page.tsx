@@ -83,11 +83,10 @@ export default function TourPage() {
   return (
     <>
       <section aria-labelledby="tour-title" className="relative overflow-hidden pb-14 pt-12 lg:pb-20 lg:pt-20">
-        <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[620px] [mask-image:radial-gradient(60%_60%_at_50%_20%,#000_10%,transparent_75%)]" />
         <div className="container-x relative grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Eyebrow>Product tour</Eyebrow>
-            <h1 id="tour-title" className="t-h1 mt-5 text-n-950">Follow one package across three companies.</h1>
+            <h1 id="tour-title" className="t-h1 mt-5 text-ink-950">Follow one package across three companies.</h1>
           </div>
           <div className="lg:col-span-5">
             <p className="t-lead text-n-600">
@@ -96,12 +95,12 @@ export default function TourPage() {
           </div>
         </div>
         <div className="container-x relative mt-12">
-          <ul className="grid gap-px overflow-hidden rounded-xl bg-n-150 sm:grid-cols-2 lg:grid-cols-5" aria-label="Who's involved">
+          <ul className="grid gap-px overflow-hidden rounded-[8px] bg-n-150 sm:grid-cols-2 lg:grid-cols-5" aria-label="Who's involved">
             {cast.map((c) => (
               <li key={c.person} className="flex gap-3 bg-white p-4">
                 <Avatar name={c.person} tone={c.tone} size={32} />
                 <div className="min-w-0">
-                  <p className="truncate text-[14.5px] font-medium text-n-950">{c.person}</p>
+                  <p className="truncate text-[14.5px] font-medium text-ink-950">{c.person}</p>
                   <p className="truncate text-[13px] text-n-500">{c.title} · {c.company.split(" ")[0]} {c.company.split(" ")[1]}</p>
                   <p className="mt-1.5 inline-block rounded-[5px] bg-brand-50 px-1.5 py-0.5 text-[12px] font-medium text-brand-800">{c.app}</p>
                 </div>
@@ -111,7 +110,7 @@ export default function TourPage() {
         </div>
       </section>
 
-      <section aria-labelledby="walk-title" className="border-t border-n-150 py-16 lg:py-24">
+      <section aria-labelledby="walk-title" className="border-t border-n-150 section-y-sm">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <SectionIntro id="walk-title" eyebrow="Harbour Point · package E2" title="Seven moments. One shared record." />
@@ -123,10 +122,10 @@ export default function TourPage() {
         </div>
       </section>
 
-      <section aria-labelledby="takeaway-title" className="border-t border-n-150 bg-white py-16 lg:py-24">
+      <section aria-labelledby="takeaway-title" className="border-t border-n-150 bg-white section-y-sm">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 id="takeaway-title" className="t-h3 text-n-950">Every company keeps its own records. The project stays connected.</h2>
+            <h2 id="takeaway-title" className="t-h3 text-ink-950">Every company keeps its own records. The project stays connected.</h2>
             <p className="mt-4 text-[15.5px] leading-7 text-n-600">
               Shared work — packages, bids, RFIs, reports and handover documents — lives in the project. Payroll, private rates and other customers stay with each company.
             </p>
@@ -135,14 +134,14 @@ export default function TourPage() {
               <TextLink href="/collaboration">How shared projects work</TextLink>
             </div>
           </div>
-          <dl className="grid gap-px overflow-hidden rounded-xl bg-n-150 sm:grid-cols-3 lg:col-span-7">
+          <dl className="grid gap-px overflow-hidden rounded-[8px] bg-n-150 sm:grid-cols-3 lg:col-span-7">
             {[
               ["Meridian saw", "E2 bid, crew assignment, daily reports, progress, RFIs and change requests on the package."],
               ["Volt Line kept", "Its payroll, pay rates, other projects and other clients — in its own company account."],
               ["Seabreeze saw", "Reviewed, published progress, documents and the decisions assigned to it."],
             ].map(([t, d]) => (
               <div key={t} className="bg-n-25 p-5">
-                <dt className="text-[14px] font-medium text-n-950">{t}</dt>
+                <dt className="text-[14px] font-medium text-ink-950">{t}</dt>
                 <dd className="mt-1.5 text-[14.5px] leading-6 text-n-600">{d}</dd>
               </div>
             ))}

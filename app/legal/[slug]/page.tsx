@@ -45,7 +45,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
             <ul className="space-y-2">
               {policies.map((x) => (
                 <li key={x.slug}>
-                  <Link href={`/legal/${x.slug}`} aria-current={x.slug === p.slug ? "page" : undefined} className={x.slug === p.slug ? "text-[14.5px] font-medium text-n-950" : "text-[14.5px] text-n-600 hover:text-n-950"}>
+                  <Link href={`/legal/${x.slug}`} aria-current={x.slug === p.slug ? "page" : undefined} className={x.slug === p.slug ? "text-[14.5px] font-medium text-ink-950" : "text-[14.5px] text-n-600 hover:text-ink-950"}>
                     {x.title}
                   </Link>
                 </li>
@@ -55,7 +55,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
         </aside>
 
         <article className="min-w-0 max-w-3xl lg:col-span-9">
-          <h1 className="t-h2 text-n-950">{p.title}</h1>
+          <h1 className="t-h2 text-ink-950">{p.title}</h1>
           <p className="t-lead mt-4 text-n-600">{p.summary}</p>
 
           {p.status === "published" ? (
@@ -64,7 +64,7 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
               <div className="mt-10 space-y-5 text-[16px] leading-8 text-n-700">
                 {p.content.map((b, i) =>
                   b.type === "h2" ? (
-                    <h2 key={i} className="pt-4 text-[22px] font-semibold tracking-[-0.015em] text-n-950">{b.text}</h2>
+                    <h2 key={i} className="pt-4 text-[22px] font-semibold tracking-[-0.015em] text-ink-950">{b.text}</h2>
                   ) : (
                     <p key={i}>{b.text}</p>
                   ),
@@ -72,9 +72,9 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
               </div>
             </>
           ) : (
-            <div className="mt-10 rounded-xl bg-white p-6 shadow-[0_0_0_1px_var(--n-150)] sm:p-8">
+            <div className="mt-10 rounded-[8px] bg-white p-6 shadow-[0_0_0_1px_var(--n-150)] sm:p-8">
               <FileText className="size-6 text-brand-600" aria-hidden="true" />
-              <h2 className="mt-4 text-[19px] font-semibold tracking-[-0.01em] text-n-950">What this policy covers</h2>
+              <h2 className="mt-4 text-[19px] font-semibold tracking-[-0.01em] text-ink-950">What this policy covers</h2>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] leading-7 text-n-600 marker:text-n-300">
                 {(covers[p.slug] ?? []).map((c) => <li key={c}>{c}</li>)}
               </ul>
@@ -82,9 +82,9 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
                 {(p.slug === "terms" || p.slug === "subscription") && "The terms that apply to your subscription are set out in your order form and agreement. "}
                 To request the current version of this policy,{" "}
                 {contact.privacyEmail ? (
-                  <>email <a className="font-medium text-brand-700 underline" href={`mailto:${contact.privacyEmail}`}>{contact.privacyEmail}</a></>
+                  <>email <a className="font-medium text-brand-800 underline" href={`mailto:${contact.privacyEmail}`}>{contact.privacyEmail}</a></>
                 ) : (
-                  <Link className="font-medium text-brand-700 underline" href="/security?topic=privacy#contact">contact our privacy team</Link>
+                  <Link className="font-medium text-brand-800 underline" href="/security?topic=privacy#contact">contact our privacy team</Link>
                 )}
                 .
               </p>
@@ -93,8 +93,8 @@ export default async function PolicyPage({ params }: { params: Promise<{ slug: s
 
           {p.slug === "cookies" && (
             <section aria-labelledby="storage-title" className="mt-12">
-              <h2 id="storage-title" className="text-[20px] font-semibold tracking-[-0.01em] text-n-950">What this website stores</h2>
-              <div className="mt-5 overflow-x-auto rounded-xl shadow-[0_0_0_1px_var(--n-150)]">
+              <h2 id="storage-title" className="text-[20px] font-semibold tracking-[-0.01em] text-ink-950">What this website stores</h2>
+              <div className="mt-5 overflow-x-auto rounded-[8px] shadow-[0_0_0_1px_var(--n-150)]">
                 <table className="w-full min-w-[520px] border-collapse bg-white text-left text-[14.5px]">
                   <thead className="text-n-500">
                     <tr>

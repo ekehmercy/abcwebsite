@@ -33,7 +33,7 @@ export function VisibilityExplorer({ rows, gcName, subName }: { rows: Visibility
             onClick={() => setP(k)}
             className={cn(
               "h-9 rounded-md px-3.5 text-[14px] font-medium transition-[background-color,color,box-shadow] duration-200",
-              p === k ? "bg-white text-n-950 shadow-[0_0_0_1px_var(--n-150),0_1px_2px_rgb(0_0_0/0.05)]" : "text-n-600 hover:text-n-900",
+              p === k ? "bg-white text-ink-950 shadow-[0_0_0_1px_var(--n-150),0_1px_2px_rgb(0_0_0/0.05)]" : "text-n-600 hover:text-n-900",
             )}
           >
             {l}
@@ -47,8 +47,8 @@ export function VisibilityExplorer({ rows, gcName, subName }: { rows: Visibility
           { title: privLabel, list: priv, Icon: Lock, state: "Private" },
         ].map(({ title, list, Icon, state }) => (
           <div key={state}>
-            <h3 className="flex items-center gap-2 text-[15px] font-medium text-n-950">
-              <span className={cn("flex size-7 items-center justify-center rounded-md", state === "Shared" ? "bg-brand-50 text-brand-700" : "bg-n-100 text-n-700")}>
+            <h3 className="flex items-center gap-2 text-[15px] font-medium text-ink-950">
+              <span className={cn("flex size-7 items-center justify-center rounded-md", state === "Shared" ? "bg-brand-50 text-brand-800" : "bg-n-100 text-n-700")}>
                 <Icon className="size-3.5" aria-hidden="true" />
               </span>
               {title}

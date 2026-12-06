@@ -30,4 +30,6 @@ export const appUrls = {
   /** App store listings — buttons only render when a real listing URL exists. */
   appStore: process.env.NEXT_PUBLIC_APP_STORE_URL || null,
   googlePlay: process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL || null,
+  /** Axtara Academy (product training). Linked only when a URL is configured. */
+  academy: process.env.NEXT_PUBLIC_ACADEMY_URL || null,
 } as const;

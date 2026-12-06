@@ -18,11 +18,10 @@ export default function LifecyclePage() {
   return (
     <>
       <section aria-labelledby="life-title" className="relative overflow-hidden pb-12 pt-12 lg:pb-16 lg:pt-20">
-        <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[560px] [mask-image:radial-gradient(60%_60%_at_50%_20%,#000_10%,transparent_75%)]" />
         <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Eyebrow>Project lifecycle</Eyebrow>
-            <h1 id="life-title" className="t-h1 mt-5 text-n-950">Where Axtara fits across a construction project.</h1>
+            <h1 id="life-title" className="t-h1 mt-5 text-ink-950">Where Axtara fits across a construction project.</h1>
           </div>
           <div className="lg:col-span-5">
             <p className="t-lead text-n-600">
@@ -39,10 +38,10 @@ export default function LifecyclePage() {
       {/* Roles legend */}
       <section aria-label="How Axtara takes part in each stage" className="pb-10">
         <div className="container-x">
-          <dl className="grid gap-px overflow-hidden rounded-xl bg-n-150 md:grid-cols-3">
+          <dl className="grid gap-px overflow-hidden rounded-[8px] bg-n-150 md:grid-cols-3">
             {Object.values(fitRoles).map((r) => (
               <div key={r.label} className="bg-white p-5">
-                <dt className="text-[15px] font-medium text-n-950">{r.label}</dt>
+                <dt className="text-[15px] font-medium text-ink-950">{r.label}</dt>
                 <dd className="mt-1 text-[14px] leading-6 text-n-600">{r.text}</dd>
               </div>
             ))}
@@ -51,7 +50,7 @@ export default function LifecyclePage() {
       </section>
 
       {publicStages.length > 0 && (
-        <section aria-labelledby="stages-title" className="border-t border-n-150 py-16 lg:py-24">
+        <section aria-labelledby="stages-title" className="border-t border-n-150 section-y-sm">
           <div className="container-x">
             <SectionIntro id="stages-title" eyebrow="Eight stages" title="Choose a stage. Choose your side of the contract." lead="See the problem each company faces, what it does in Axtara, what happens on site and the records left behind." />
             <div className="mt-10">

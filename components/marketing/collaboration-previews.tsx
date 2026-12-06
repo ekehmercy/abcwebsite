@@ -12,7 +12,7 @@ export function GcPackagesPreview({ className }: { className?: string }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="ui-sm text-n-500">Harbour Point Commercial Development · for {demoCompanies.developer.name}</p>
-          <p className="text-[15px] font-semibold tracking-[-0.01em] text-n-950">Work packages and invitations</p>
+          <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink-950">Work packages and invitations</p>
         </div>
         <Tag tone="brand"><Users className="size-3" aria-hidden="true" />4 partner companies</Tag>
       </div>

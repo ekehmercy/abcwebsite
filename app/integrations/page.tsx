@@ -23,11 +23,10 @@ export default function IntegrationsPage() {
   return (
     <>
       <section className="relative overflow-hidden pb-16 pt-10 sm:pt-16 lg:pb-20">
-        <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:radial-gradient(60%_70%_at_20%_10%,#000_10%,transparent_70%)]" />
         <div className="container-x relative grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <Eyebrow>Integrations</Eyebrow>
-            <h1 className="t-h1 mt-4 text-n-950">Your operation, connected to the tools you trust.</h1>
+            <h1 className="t-h1 mt-4 text-ink-950">Your operation, connected to the tools you trust.</h1>
             <p className="t-lead mt-5 text-n-600">
               Axtara works alongside the specialist systems you already rely on. Approved hours, expenses and project costs move from the field into accounting, payroll and document tools — without re-keying.
             </p>
@@ -45,7 +44,7 @@ export default function IntegrationsPage() {
 
       <section aria-labelledby="dir-title" className="pb-24">
         <div className="container-x">
-          <h2 id="dir-title" className="t-h3 mb-8 text-n-950">Connect by category</h2>
+          <h2 id="dir-title" className="t-h3 mb-8 text-ink-950">Connect by category</h2>
           <IntegrationDirectory available={availableIntegrations} />
           <p className="mt-6 max-w-3xl text-[13.5px] leading-6 text-n-500">
             Third-party services connected to Axtara are subscribed to and billed separately by their providers.
@@ -53,7 +52,7 @@ export default function IntegrationsPage() {
         </div>
       </section>
 
-      <section id="request" aria-labelledby="req-title" className="scroll-mt-20 border-t border-n-150 bg-white py-24">
+      <section id="request" aria-labelledby="req-title" className="scroll-mt-20 border-t border-n-150 bg-white section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionIntro id="req-title" eyebrow="Connect your systems" title="Use a system that isn't listed?" lead="Tell us which application you use and what should move between it and Axtara. Our team replies with how the connection works for your organisation." />

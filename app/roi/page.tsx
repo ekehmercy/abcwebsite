@@ -34,7 +34,6 @@ export default function RoiPage() {
   return (
     <>
       <section className="relative overflow-hidden pb-14 pt-14 sm:pt-20">
-        <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:radial-gradient(60%_70%_at_50%_0%,#000,transparent)]" />
         <div className="container-x relative">
           <SectionIntro
             as="h1"
@@ -55,7 +54,7 @@ export default function RoiPage() {
         </div>
       </section>
 
-      <section aria-labelledby="roi-notes-title" className="border-t border-n-150 bg-white py-24">
+      <section aria-labelledby="roi-notes-title" className="border-t border-n-150 bg-white section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionIntro id="roi-notes-title" eyebrow="How the estimate works" title="Honest numbers make better decisions." />
@@ -63,7 +62,7 @@ export default function RoiPage() {
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
             {notes.map((n) => (
               <div key={n.t} className="border-l-2 border-brand-200 pl-5" data-reveal>
-                <dt className="text-[16px] font-medium text-n-950">{n.t}</dt>
+                <dt className="text-[16px] font-medium text-ink-950">{n.t}</dt>
                 <dd className="mt-1.5 text-[14.5px] leading-6 text-n-600">{n.d}</dd>
               </div>
             ))}

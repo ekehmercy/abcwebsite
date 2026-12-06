@@ -221,9 +221,9 @@ export function LeadForm({
   if (status === "success") {
     const c = successCopy[form];
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className={cn("rounded-xl bg-white p-8 shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] outline-none", className)}>
+      <div ref={resultRef} tabIndex={-1} role="status" className={cn("rounded-[8px] bg-white p-8 shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] outline-none", className)}>
         <CheckCircle2 className="size-8 text-ok" aria-hidden="true" />
-        <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-n-950">{c.title}</h2>
+        <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-ink-950">{c.title}</h2>
         <p className="mt-2 text-[15px] leading-6 text-n-600">{c.body}</p>
       </div>
     );
@@ -233,7 +233,7 @@ export function LeadForm({
   const fieldLabel = (n: string) => def.fields.find((f) => f.name === n)?.label ?? n;
 
   return (
-    <form noValidate onSubmit={onSubmit} className={cn("relative rounded-xl bg-white p-5 shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] sm:p-8", className)} aria-describedby={`${idp}-req`}>
+    <form noValidate onSubmit={onSubmit} className={cn("relative rounded-[8px] bg-white p-5 shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] sm:p-8", className)} aria-describedby={`${idp}-req`}>
       <p id={`${idp}-req`} className="mb-5 text-[13px] text-n-500">All fields are required unless marked optional.</p>
 
       {showSummary && errorEntries.length > 0 && (
@@ -252,7 +252,7 @@ export function LeadForm({
           <p className="flex items-center gap-2 font-semibold text-warn"><AlertCircle className="size-4" aria-hidden="true" />{status === "not_configured" ? "Your details have not been sent" : "Your submission didn't go through"}</p>
           <p className="mt-1">{serverMessage}</p>
           {fallbackEmail ? (
-            <p className="mt-1">You can email us directly at <a className="font-medium text-brand-700 underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p>
+            <p className="mt-1">You can email us directly at <a className="font-medium text-brand-800 underline" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p>
           ) : status === "not_configured" ? (
             <p className="mt-1">Please try again later — no information has been stored.</p>
           ) : null}

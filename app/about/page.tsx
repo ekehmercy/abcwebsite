@@ -27,16 +27,16 @@ export default function AboutPage() {
         <div className="container-x">
           <div className="max-w-4xl">
             <Eyebrow>About</Eyebrow>
-            <h1 className="t-h1 mt-4 text-n-950">Software for the businesses that build things.</h1>
+            <h1 className="t-h1 mt-4 text-ink-950">Software for the businesses that build things.</h1>
             <p className="t-lead mt-6 max-w-2xl text-n-600">
               {site.name} connects the people doing the work with the people managing it. One platform for workforce, field operations, projects, approvals and payroll preparation — built for construction and project-driven businesses, and a product of {site.parentCompany}.
             </p>
           </div>
-          <EditorialImage slot="about" variant={0} className="mt-14 aspect-[16/9] rounded-2xl sm:aspect-[21/9]" sizes="100vw" />
+          <EditorialImage slot="about" variant={0} className="mt-14 aspect-[16/9] rounded-[8px] sm:aspect-[21/9]" sizes="100vw" />
         </div>
       </section>
 
-      <section aria-labelledby="why-title" className="border-y border-n-150 bg-white py-24">
+      <section aria-labelledby="why-title" className="border-y border-n-150 bg-white section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionIntro id="why-title" eyebrow="Why Axtara" title="The work is connected. The tools weren't." />
@@ -55,14 +55,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="principles-title" className="py-24">
+      <section aria-labelledby="principles-title" className="section-y">
         <div className="container-x">
           <SectionIntro id="principles-title" eyebrow="How we build" title="The principles behind the product." />
           <ol className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p, i) => (
               <li key={p.title} className="border-t border-n-200 pt-5">
                 <span className="text-[13px] font-medium tabular-nums text-n-400">0{i + 1}</span>
-                <h3 className="mt-3 text-[17px] font-medium tracking-[-0.01em] text-n-950">{p.title}</h3>
+                <h3 className="mt-3 text-[17px] font-medium tracking-[-0.01em] text-ink-950">{p.title}</h3>
                 <p className="mt-2 text-[14.5px] leading-6 text-n-600">{p.body}</p>
               </li>
             ))}
@@ -70,7 +70,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="company-title" className="border-t border-n-150 bg-white py-24">
+      <section aria-labelledby="company-title" className="border-t border-n-150 bg-white section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionIntro id="company-title" eyebrow="Company and markets" title="Where Axtara operates." />

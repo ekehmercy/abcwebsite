@@ -7,20 +7,21 @@ type Variant = "primary" | "secondary" | "ghost" | "light" | "outline-light";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[background-color,color,box-shadow,transform] duration-200 ease-out-soft disabled:pointer-events-none disabled:opacity-60 active:translate-y-px";
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold tracking-[-0.005em] transition-[background-color,color,box-shadow] duration-200 ease-out-soft disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(14_26_63/0.3)] hover:bg-brand-700",
-  secondary: "bg-n-0 text-n-900 shadow-[0_0_0_1px_var(--n-200),0_1px_2px_rgb(12_13_13/0.05)] hover:shadow-[0_0_0_1px_var(--n-300),0_1px_2px_rgb(12_13_13/0.08)] hover:bg-n-25",
+  /* Deep teal with white text (10.5:1); hover teal #007C84 (4.98:1). */
+  primary: "bg-brand-800 text-white hover:bg-brand-600",
+  secondary: "bg-n-0 text-ink-950 shadow-[inset_0_0_0_1px_rgb(2_16_43/0.28)] hover:shadow-[inset_0_0_0_1px_var(--ink-950)]",
   ghost: "text-n-700 hover:text-n-950 hover:bg-n-100",
-  light: "bg-white text-ink-900 hover:bg-brand-50",
-  "outline-light": "text-white shadow-[0_0_0_1px_rgb(255_255_255/0.22)] hover:bg-white/8 hover:shadow-[0_0_0_1px_rgb(255_255_255/0.4)]",
+  light: "bg-white text-ink-950 hover:bg-brand-50",
+  "outline-light": "text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.35)] hover:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.8)]",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3.5 text-[13.5px] rounded-md",
-  md: "h-11 px-5 text-[15px] rounded-md",
-  lg: "h-12 px-6 text-[15.5px] rounded-lg",
+  sm: "h-10 px-4 text-[14px] rounded-[6px]",
+  md: "h-12 px-5 text-[15px] rounded-[6px]",
+  lg: "h-[52px] px-6 text-[15.5px] rounded-[6px]",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
@@ -49,8 +50,8 @@ export function TextLink({ href, children, className, dark }: { href: string; ch
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-1.5 text-[15px] font-medium underline-offset-4 hover:underline",
-        dark ? "text-brand-200" : "text-brand-700",
+        "group inline-flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline",
+        dark ? "text-brand-200" : "text-brand-800",
         className,
       )}
     >

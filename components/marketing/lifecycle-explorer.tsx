@@ -70,7 +70,7 @@ export function LifecycleExplorer({ stages }: { stages: Stage[] }) {
               onClick={() => setP(k)}
               className={cn(
                 "h-9 rounded-md px-3.5 text-[14px] font-medium transition-[background-color,color,box-shadow] duration-200",
-                p === k ? "bg-white text-n-950 shadow-[0_0_0_1px_var(--n-150),0_1px_2px_rgb(0_0_0/0.05)]" : "text-n-600 hover:text-n-900",
+                p === k ? "bg-white text-ink-950 shadow-[0_0_0_1px_var(--n-150),0_1px_2px_rgb(0_0_0/0.05)]" : "text-n-600 hover:text-n-900",
               )}
             >
               {l}
@@ -100,21 +100,21 @@ export function LifecycleExplorer({ stages }: { stages: Stage[] }) {
               k === i ? "bg-white shadow-[0_0_0_1px_var(--brand-300),var(--shadow-card)]" : "bg-n-50 hover:bg-white hover:shadow-[0_0_0_1px_var(--n-150)]",
             )}
           >
-            <span className={cn("font-mono text-[12px]", k === i ? "text-brand-700" : "text-n-400")}>0{st.n}</span>
-            <span className={cn("mt-1 text-[14px] font-medium leading-5", k === i ? "text-n-950" : "text-n-700")}>{st.short}</span>
+            <span className={cn("font-mono text-[12px]", k === i ? "text-brand-800" : "text-n-400")}>0{st.n}</span>
+            <span className={cn("mt-1 text-[14px] font-medium leading-5", k === i ? "text-ink-950" : "text-n-700")}>{st.short}</span>
             <span className="mt-0.5 text-[11.5px] leading-4 text-n-500">{fitRoles[st.role].label}</span>
           </button>
         ))}
       </div>
 
       {/* Stage detail */}
-      <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${s.id}`} key={`${s.id}-${p}`} className="anim-fade mt-6 grid gap-6 rounded-2xl bg-white p-6 shadow-[0_0_0_1px_var(--n-150)] sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
+      <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${s.id}`} key={`${s.id}-${p}`} className="anim-fade mt-6 grid gap-6 rounded-[8px] bg-white p-6 shadow-[0_0_0_1px_var(--n-150)] sm:p-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
         <div>
           <p className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-n-500">
             Stage {s.n} of 8
             <span className="inline-flex items-center gap-1 rounded-[5px] bg-brand-50 px-1.5 py-[3px] text-[12px] text-brand-800">{role.label}</span>
           </p>
-          <h3 className="t-h3 mt-3 text-n-950">{s.title}</h3>
+          <h3 className="t-h3 mt-3 text-ink-950">{s.title}</h3>
           <p className="mt-2 text-[14px] leading-6 text-n-500">{role.text}</p>
 
           <div className="mt-6 border-t border-n-150 pt-5">
@@ -122,7 +122,7 @@ export function LifecycleExplorer({ stages }: { stages: Stage[] }) {
             <p className="mt-1.5 text-[15.5px] leading-7 text-n-800">{me.challenge}</p>
           </div>
           <div className="mt-5 border-t border-n-150 pt-5">
-            <h4 className="text-[13px] font-medium text-brand-700">What you do in Axtara</h4>
+            <h4 className="text-[13px] font-medium text-brand-800">What you do in Axtara</h4>
             <p className="mt-1.5 text-[15.5px] leading-7 text-n-900">{me.does}</p>
             <p className="mt-3 flex gap-2 text-[15px] leading-6 text-n-700"><ArrowRight className="mt-1 size-4 shrink-0 text-brand-600" aria-hidden="true" />{me.value}</p>
           </div>
@@ -138,7 +138,7 @@ export function LifecycleExplorer({ stages }: { stages: Stage[] }) {
           </div>
         </div>
         <div className="space-y-6">
-          <div className="rounded-xl bg-n-25 p-5 shadow-[0_0_0_1px_var(--n-150)]">
+          <div className="rounded-[8px] bg-n-25 p-5 shadow-[0_0_0_1px_var(--n-150)]">
             <h4 className="flex items-center gap-1.5 text-[13px] font-medium text-n-500"><FileText className="size-3.5" aria-hidden="true" />Records produced</h4>
             <ul className="mt-3 space-y-2">
               {s.records.map((r) => (
@@ -166,7 +166,7 @@ export function LifecycleExplorer({ stages }: { stages: Stage[] }) {
         <div className="mt-3 grid grid-cols-[repeat(10,minmax(0,1fr))] gap-x-1.5 text-[11.5px] text-n-500">
           <span className="px-1">Before</span>
           {Array.from({ length: 8 }).map((_, k) => (
-            <span key={k} className={cn("px-1 font-mono", stages[i]?.n === k + 1 && "font-semibold text-brand-700")}>0{k + 1}</span>
+            <span key={k} className={cn("px-1 font-mono", stages[i]?.n === k + 1 && "font-semibold text-brand-800")}>0{k + 1}</span>
           ))}
           <span className="px-1">After</span>
         </div>

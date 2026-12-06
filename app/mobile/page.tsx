@@ -69,7 +69,7 @@ export default function MobilePage() {
   const panels = workerFeatures.map((f) => (
     <div key={f.id} className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
       <div className="max-w-md md:justify-self-end">
-        <h3 className="t-h3 text-n-950">{f.title}</h3>
+        <h3 className="t-h3 text-ink-950">{f.title}</h3>
         <p className="mt-4 text-[16px] leading-7 text-n-600">{f.body}</p>
         <p className="mt-5 flex items-center gap-2 text-[14px] text-n-700">
           <Check className="size-4 text-brand-600" aria-hidden="true" />{f.c.name}
@@ -85,18 +85,17 @@ export default function MobilePage() {
     <>
       {/* Hero */}
       <section aria-labelledby="mobile-title" className="relative overflow-hidden pb-20 pt-14 sm:pt-20">
-        <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[760px] [mask-image:radial-gradient(70%_60%_at_70%_30%,#000_20%,transparent_75%)]" />
         <div className="container-x relative grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow>Mobile apps</Eyebrow>
-            <h1 id="mobile-title" className="t-h1 mt-4 text-n-950">The jobsite, connected to the office.</h1>
+            <h1 id="mobile-title" className="t-h1 mt-4 text-ink-950">The jobsite, connected to the office.</h1>
             <p className="t-lead mt-6 text-n-600">
               Two apps for the people on site. <strong className="font-medium text-n-900">Supervisor Field</strong> runs the day for foremen and site supervisors. <strong className="font-medium text-n-900">Field</strong> gives every worker their assignment, a quick clock-in and their own hours.
             </p>
             <div className="mt-8"><StoreOrInterestCtas /></div>
             <p className="mt-5 text-[14px] text-n-500">
               Want to know when the apps are listed in your market?{" "}
-              <Link href="/contact?topic=mobile" className="font-medium text-brand-700 underline underline-offset-2">Register Your Interest</Link>
+              <Link href="/contact?topic=mobile" className="font-medium text-brand-800 underline underline-offset-2">Register Your Interest</Link>
             </p>
           </div>
           <div className="relative lg:col-span-7">
@@ -111,7 +110,7 @@ export default function MobilePage() {
       </section>
 
       {/* Flow diagram */}
-      <section aria-labelledby="flow-title" className="border-y border-n-150 bg-white py-24 lg:py-28">
+      <section aria-labelledby="flow-title" className="border-y border-n-150 bg-white section-y">
         <div className="container-x">
           <SectionIntro id="flow-title" eyebrow="How it fits together" title="Two field apps. One record of the work." lead="Workers create the record in Field, supervisors confirm it in Supervisor Field, and the office works from it in the web app — the GC/Developer Web or Subcontractor Web, depending on who employs the crew." />
           <ol className="mt-14 grid gap-4 lg:grid-cols-4">
@@ -121,9 +120,9 @@ export default function MobilePage() {
               { n: "03", who: "The employer's office", what: "Approves time, prepares payroll and shares package reports with the GC.", where: "Subcontractor or GC Web" },
               { n: "04", who: "The project team", what: "Reviews reports, progress and issues across every package on the project.", where: "GC/Developer Web" },
             ].map((s, i) => (
-              <li key={s.n} className="relative rounded-xl bg-n-25 p-6 shadow-[0_0_0_1px_var(--n-150)]">
-                <p className="flex items-center justify-between text-[12.5px] font-medium text-n-400"><span>{s.n}</span><span className="text-brand-700">{s.where}</span></p>
-                <h3 className="mt-4 text-[17px] font-medium text-n-950">{s.who}</h3>
+              <li key={s.n} className="relative rounded-[8px] bg-n-25 p-6 shadow-[0_0_0_1px_var(--n-150)]">
+                <p className="flex items-center justify-between text-[12.5px] font-medium text-n-400"><span>{s.n}</span><span className="text-brand-800">{s.where}</span></p>
+                <h3 className="mt-4 text-[17px] font-medium text-ink-950">{s.who}</h3>
                 <p className="mt-1.5 text-[14.5px] leading-6 text-n-600">{s.what}</p>
                 {i < 3 && (
                   <span aria-hidden="true" className="absolute -bottom-3.5 left-1/2 z-10 flex size-7 -translate-x-1/2 items-center justify-center rounded-full bg-white text-n-400 shadow-[0_0_0_1px_var(--n-150)] lg:-right-3.5 lg:bottom-auto lg:left-auto lg:top-1/2 lg:-translate-y-1/2 lg:translate-x-0">
@@ -134,8 +133,8 @@ export default function MobilePage() {
             ))}
           </ol>
 
-          <div className="relative mt-16 overflow-hidden rounded-2xl bg-n-100/70 p-4 shadow-[inset_0_0_0_1px_var(--n-150)] sm:p-8">
-            <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="relative mt-16 overflow-hidden rounded-[8px] bg-n-100/70 p-4 shadow-[inset_0_0_0_1px_var(--n-150)] sm:p-8">
+            
             <div className="relative grid items-center gap-8 xl:grid-cols-[auto_auto_minmax(0,1fr)]">
               <div className="flex justify-center gap-5">
                 <figure>
@@ -156,13 +155,13 @@ export default function MobilePage() {
           </div>
           <IllustrativeNote className="mt-4" />
 
-          <dl className="mt-12 grid gap-px overflow-hidden rounded-xl bg-n-150 md:grid-cols-2">
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-[8px] bg-n-150 md:grid-cols-2">
             <div className="bg-n-25 p-6">
-              <dt className="flex items-center gap-2 text-[15.5px] font-medium text-n-950"><Clock className="size-4 text-brand-600" aria-hidden="true" />Time is captured as entries</dt>
+              <dt className="flex items-center gap-2 text-[15.5px] font-medium text-ink-950"><Clock className="size-4 text-brand-600" aria-hidden="true" />Time is captured as entries</dt>
               <dd className="mt-1.5 text-[14.5px] leading-6 text-n-600">Workers clock in and out against their assignment, and supervisors confirm or correct the entry. Location is checked at those moments only — Axtara doesn't track anyone continuously.</dd>
             </div>
             <div className="bg-n-25 p-6">
-              <dt className="flex items-center gap-2 text-[15.5px] font-medium text-n-950"><Lock className="size-4 text-brand-600" aria-hidden="true" />Crew time stays with the employer</dt>
+              <dt className="flex items-center gap-2 text-[15.5px] font-medium text-ink-950"><Lock className="size-4 text-brand-600" aria-hidden="true" />Crew time stays with the employer</dt>
               <dd className="mt-1.5 text-[14.5px] leading-6 text-n-600">Each employer's crew time goes to that employer. A GC sees the site reports and progress a subcontractor shares on its package — never the subcontractor's crew time or payroll.</dd>
             </div>
           </dl>
@@ -171,7 +170,7 @@ export default function MobilePage() {
 
       {/* Field app features */}
       {workerFeatures.length > 0 && (
-      <section id="features" aria-labelledby="features-title" className="scroll-mt-20 py-24 lg:py-32">
+      <section id="features" aria-labelledby="features-title" className="scroll-mt-20 section-y">
         <div className="container-x">
           <SectionIntro id="features-title" eyebrow="Field · for field workers" title="Everything for the working day. Nothing else." lead="Choose a feature to see it in the Field app. Workers see their own assignment, notices and hours — never anyone else's." />
           <Tabs
@@ -181,7 +180,7 @@ export default function MobilePage() {
             layoutClassName="mt-12"
             listClassName="-mx-4 flex gap-1 overflow-x-auto border-b border-n-150 px-4 [scrollbar-width:none] sm:mx-0 sm:px-0"
             tabClass="relative h-11 shrink-0 whitespace-nowrap px-3.5 text-[14.5px] font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full"
-            tabActiveClass="text-n-950 after:bg-brand-600"
+            tabActiveClass="text-ink-950 after:bg-brand-600"
             tabInactiveClass="text-n-500 hover:text-n-900 after:bg-transparent"
             panelClassName="mt-12 outline-none"
           />
@@ -190,8 +189,7 @@ export default function MobilePage() {
       )}
 
       {/* Supervisor app */}
-      <section aria-labelledby="super-title" className="dark-surface relative overflow-hidden bg-ink-900 py-24 text-white lg:py-32">
-        <div aria-hidden="true" className="grid-lines-dark pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_80%)]" />
+      <section aria-labelledby="super-title" className="dark-surface relative overflow-hidden bg-ink-900 section-y text-white">
         <div className="container-x relative grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionIntro dark id="super-title" eyebrow="Supervisor Field · for foremen and site supervisors" title="Run the day where it happens." lead="Supervisors spend their day on site, for either side of the contract. Supervisor Field puts the crew, the package and the day's report in their hand — so the record is complete before anyone leaves site." />
@@ -212,14 +210,14 @@ export default function MobilePage() {
       </section>
 
       {/* Design principles */}
-      <section aria-labelledby="principles-title" className="py-24 lg:py-28">
+      <section aria-labelledby="principles-title" className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>Design principles</Eyebrow>
-            <h2 id="principles-title" className="t-h3 mt-4 text-n-950">Designed for the people who use it outdoors.</h2>
+            <h2 id="principles-title" className="t-h3 mt-4 text-ink-950">Designed for the people who use it outdoors.</h2>
             <p className="mt-4 text-[15px] leading-7 text-n-600">These are the principles our mobile design is built around.</p>
           </div>
-          <ul className="grid gap-px overflow-hidden rounded-xl bg-n-150 sm:grid-cols-2 lg:col-span-8">
+          <ul className="grid gap-px overflow-hidden rounded-[8px] bg-n-150 sm:grid-cols-2 lg:col-span-8">
             {[
               { I: Hand, t: "Large, forgiving controls", b: "Primary actions are big enough to use with work gloves and in a hurry." },
               { I: Sun, t: "Readable in daylight", b: "High-contrast screens and plain status labels that never rely on colour alone." },
@@ -230,7 +228,7 @@ export default function MobilePage() {
             ].map(({ I, t, b }) => (
               <li key={t} className="bg-n-25 p-6">
                 <I className="size-5 text-brand-600" aria-hidden="true" />
-                <h3 className="mt-4 text-[16px] font-medium text-n-950">{t}</h3>
+                <h3 className="mt-4 text-[16px] font-medium text-ink-950">{t}</h3>
                 <p className="mt-1.5 text-[14.5px] leading-6 text-n-600">{b}</p>
               </li>
             ))}
@@ -239,10 +237,10 @@ export default function MobilePage() {
       </section>
 
       {/* Availability */}
-      <section aria-labelledby="avail-title" className="border-t border-n-150 bg-white py-20">
+      <section aria-labelledby="avail-title" className="border-t border-n-150 bg-white section-y">
         <div className="container-x flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <h2 id="avail-title" className="t-h3 text-n-950">Getting the apps</h2>
+            <h2 id="avail-title" className="t-h3 text-ink-950">Getting the apps</h2>
             <p className="mt-3 text-[15.5px] leading-7 text-n-600">
               {appUrls.appStore || appUrls.googlePlay
                 ? "Download the Axtara app from your device's app store. Your organisation will invite you to sign in."

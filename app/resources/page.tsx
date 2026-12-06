@@ -38,11 +38,11 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
+      <section className="py-14 sm:section-y">
         <div className="container-x">
           {cards.length === 0 ? (
             <div className="mx-auto max-w-xl py-16 text-center">
-              <h2 className="t-h3 text-n-950">See how Axtara works, step by step.</h2>
+              <h2 className="t-h3 text-ink-950">See how Axtara works, step by step.</h2>
               <p className="mt-4 text-[16px] leading-7 text-n-600">
                 Follow a clock-in from the site gate to payroll preparation in the product tour, browse answers to common questions, or see Axtara with your own projects in a demo.
               </p>

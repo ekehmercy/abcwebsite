@@ -90,7 +90,7 @@ export function ResourceBrowser({ articles, categories }: { articles: ArticleCar
                     onClick={() => choose(c.id)}
                     className={cn(
                       "flex h-10 w-full items-center justify-between gap-3 whitespace-nowrap rounded-md px-3 text-left text-[14.5px] transition-colors",
-                      active ? "bg-white font-medium text-n-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:bg-n-100 hover:text-n-900",
+                      active ? "bg-white font-medium text-ink-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:bg-n-100 hover:text-n-900",
                     )}
                   >
                     {c.name}
@@ -110,10 +110,10 @@ export function ResourceBrowser({ articles, categories }: { articles: ArticleCar
           {query && ` matching “${query}”`}
         </p>
         {results.length === 0 ? (
-          <div className="mt-6 rounded-xl bg-white p-10 text-center shadow-[0_0_0_1px_var(--n-150)]">
+          <div className="mt-6 rounded-[8px] bg-white p-10 text-center shadow-[0_0_0_1px_var(--n-150)]">
             <p className="text-[16px] font-medium text-n-900">No articles found.</p>
             <p className="mt-1 text-[14.5px] text-n-600">Try another search term or category.</p>
-            <button type="button" onClick={() => { setQuery(""); choose("all"); }} className="mt-4 text-[14.5px] font-medium text-brand-700 underline underline-offset-2">Show all resources</button>
+            <button type="button" onClick={() => { setQuery(""); choose("all"); }} className="mt-4 text-[14.5px] font-medium text-brand-800 underline underline-offset-2">Show all resources</button>
           </div>
         ) : (
           <ul className="mt-4 divide-y divide-n-150 border-y border-n-150">
@@ -121,11 +121,11 @@ export function ResourceBrowser({ articles, categories }: { articles: ArticleCar
               <li key={a.slug}>
                 <Link href={`/resources/${a.slug}`} className="group grid gap-2 py-7 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-n-500 sm:flex-col sm:items-start">
-                    <span className="font-medium text-brand-700">{a.categoryName}</span>
+                    <span className="font-medium text-brand-800">{a.categoryName}</span>
                     <time dateTime={a.date}>{fmt(a.date)}</time>
                   </div>
                   <div>
-                    <h2 className="flex items-start justify-between gap-4 text-[20px] font-medium leading-snug tracking-[-0.015em] text-n-950 group-hover:text-brand-700">
+                    <h2 className="flex items-start justify-between gap-4 text-[20px] font-medium leading-snug tracking-[-0.015em] text-ink-950 group-hover:text-brand-800">
                       {a.title}
                       <ArrowUpRight className="mt-1 size-4 shrink-0 text-n-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-600" aria-hidden="true" />
                     </h2>

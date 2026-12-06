@@ -50,24 +50,24 @@ export default async function ArticlePage({ params }: Props) {
       <article className="pb-24 pt-12 sm:pt-16">
         <div className="container-x">
           <div className="mx-auto max-w-[68ch]">
-            <Link href="/resources" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-n-600 hover:text-n-950">
+            <Link href="/resources" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-n-600 hover:text-ink-950">
               <ArrowLeft className="size-4" aria-hidden="true" />All resources
             </Link>
             <header className="mt-10">
               <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13.5px] text-n-500">
-                <Link href={`/resources?category=${a.category}`} className="font-medium text-brand-700 hover:underline">{categoryName(a.category)}</Link>
+                <Link href={`/resources?category=${a.category}`} className="font-medium text-brand-800 hover:underline">{categoryName(a.category)}</Link>
                 <span aria-hidden="true">·</span>
                 <time dateTime={a.date}>{fmt(a.date)}</time>
                 <span aria-hidden="true">·</span>
                 <span>{a.readingMinutes} min read</span>
               </p>
-              <h1 className="t-h2 mt-5 text-n-950">{a.title}</h1>
+              <h1 className="t-h2 mt-5 text-ink-950">{a.title}</h1>
               <p className="t-lead mt-5 text-n-600">{a.summary}</p>
             </header>
             <div className="mt-12 border-t border-n-150 pt-10 text-[17px] leading-[1.75] text-n-800">
               {a.body.map((b, i) =>
                 b.type === "h2" ? (
-                  <h2 key={i} className="mb-3 mt-10 text-[22px] font-semibold leading-snug tracking-[-0.015em] text-n-950 first:mt-0">{b.text}</h2>
+                  <h2 key={i} className="mb-3 mt-10 text-[22px] font-semibold leading-snug tracking-[-0.015em] text-ink-950 first:mt-0">{b.text}</h2>
                 ) : b.type === "p" ? (
                   <p key={i} className="mb-5">{b.text}</p>
                 ) : (
@@ -82,15 +82,15 @@ export default async function ArticlePage({ params }: Props) {
       </article>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="border-t border-n-150 bg-white py-20">
+        <section aria-labelledby="related-title" className="border-t border-n-150 bg-white section-y">
           <div className="container-x">
-            <h2 id="related-title" className="t-h3 text-n-950">Related reading</h2>
-            <ul className="mt-8 grid gap-px overflow-hidden rounded-xl bg-n-150 md:grid-cols-3">
+            <h2 id="related-title" className="t-h3 text-ink-950">Related reading</h2>
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-[8px] bg-n-150 md:grid-cols-3">
               {related.map((r) => (
                 <li key={r.slug} className="bg-white">
                   <Link href={`/resources/${r.slug}`} className="group flex h-full flex-col p-6 hover:bg-n-25">
-                    <span className="text-[13px] font-medium text-brand-700">{categoryName(r.category)}</span>
-                    <span className="mt-2 text-[17px] font-medium leading-snug text-n-950 group-hover:text-brand-700">{r.title}</span>
+                    <span className="text-[13px] font-medium text-brand-800">{categoryName(r.category)}</span>
+                    <span className="mt-2 text-[17px] font-medium leading-snug text-ink-950 group-hover:text-brand-800">{r.title}</span>
                     <span className="mt-2 text-[14.5px] leading-6 text-n-600">{r.summary}</span>
                     <span className="mt-auto pt-4 text-[13px] text-n-500">{r.readingMinutes} min read</span>
                   </Link>

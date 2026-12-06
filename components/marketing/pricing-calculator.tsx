@@ -136,7 +136,7 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
   };
 
   return (
-    <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] lg:grid-cols-[1.1fr_1fr]">
+    <div className="grid overflow-hidden rounded-[8px] bg-white shadow-[0_0_0_1px_var(--n-150),var(--shadow-card)] lg:grid-cols-[1.1fr_1fr]">
       {/* Inputs */}
       <form className="space-y-7 p-6 sm:p-8" onSubmit={(e) => e.preventDefault()} aria-label="Pricing calculator">
         <fieldset>
@@ -147,7 +147,7 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
                 key={t.id}
                 className={cn(
                   "relative flex min-h-10 cursor-pointer items-center justify-center rounded-md px-2 py-1.5 text-center text-[13.5px] font-medium leading-tight transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-500",
-                  t.id === companyType ? "bg-white text-n-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
+                  t.id === companyType ? "bg-white text-ink-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
                 )}
               >
                 <input
@@ -208,7 +208,7 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
                   key={String(v)}
                   className={cn(
                     "relative flex h-9 min-w-16 cursor-pointer items-center justify-center rounded-md px-4 text-[14px] font-medium has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-500",
-                    ownCrews === v ? "bg-white text-n-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
+                    ownCrews === v ? "bg-white text-ink-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
                   )}
                 >
                   <input
@@ -270,7 +270,7 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
                 key={p.id}
                 className={cn(
                   "relative flex h-10 cursor-pointer items-center justify-center rounded-md text-[14px] font-medium transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-500",
-                  p.id === planId ? "bg-white text-n-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
+                  p.id === planId ? "bg-white text-ink-950 shadow-[0_0_0_1px_var(--n-150)]" : "text-n-600 hover:text-n-900",
                 )}
               >
                 <input
@@ -292,7 +292,7 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
             {planOverride && planOverride !== suggested ? (
               <>
                 Suggested for your size: {plans.find((p) => p.id === suggested)!.name}.{" "}
-                <button type="button" className="font-medium text-brand-700 underline underline-offset-2" onClick={() => setPlanOverride(null)}>Use suggestion</button>
+                <button type="button" className="font-medium text-brand-800 underline underline-offset-2" onClick={() => setPlanOverride(null)}>Use suggestion</button>
               </>
             ) : (
               <>Suggested for {projects} project{projects === 1 ? "" : "s"}{hasCrews ? ` and ${workers} own workers` : ""}.</>
@@ -363,9 +363,9 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
         </dl>
 
         {quote ? (
-          <div className="mt-6 rounded-xl bg-white p-5 shadow-[0_0_0_1px_var(--n-150)]">
+          <div className="mt-6 rounded-[8px] bg-white p-5 shadow-[0_0_0_1px_var(--n-150)]">
             <p className="text-[13px] text-n-500">{quote.headlineLabel}</p>
-            <p className="mt-1 text-[34px] font-semibold tracking-[-0.03em] text-n-950 tabular-nums">{formatMoney(quote.headline, region.currency.code)}</p>
+            <p className="mt-1 text-[34px] font-semibold tracking-[-0.03em] text-ink-950 tabular-nums">{formatMoney(quote.headline, region.currency.code)}</p>
             <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 text-[13.5px]">
               {quote.rows.map(([k, v]) => (
                 <div key={k} className="contents">
@@ -380,8 +380,8 @@ export function PricingCalculator({ rateCards, preview }: { rateCards: RateCard[
             <p className="mt-3 text-[12.5px] text-n-500">Excludes implementation, third-party software and applicable taxes.</p>
           </div>
         ) : (
-          <div className="mt-6 rounded-xl bg-white p-5 shadow-[0_0_0_1px_var(--n-150)]">
-            <p className="text-[16px] font-medium text-n-950">
+          <div className="mt-6 rounded-[8px] bg-white p-5 shadow-[0_0_0_1px_var(--n-150)]">
+            <p className="text-[16px] font-medium text-ink-950">
               {plan.quotedOnly
                 ? "Enterprise is priced for your organisation."
                 : `${plan.name} for ${projects} project${projects === 1 ? "" : "s"}${hasCrews ? ` and ${workers.toLocaleString("en")} of your own workers` : ""}, quoted in ${region.currency.code}.`}

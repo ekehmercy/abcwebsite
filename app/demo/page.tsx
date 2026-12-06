@@ -24,11 +24,10 @@ const expect = [
 export default function DemoPage() {
   return (
     <section className="relative overflow-hidden pb-24 pt-10 sm:pt-16 lg:pb-32">
-      <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[620px] [mask-image:radial-gradient(60%_60%_at_30%_20%,#000_10%,transparent_70%)]" />
       <div className="container-x relative grid gap-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-10">
         <div className="lg:col-span-5">
           <Eyebrow>Request a demo</Eyebrow>
-          <h1 className="t-h1 mt-4 text-n-950">See Axtara with your operation in mind.</h1>
+          <h1 className="t-h1 mt-4 text-ink-950">See Axtara with your operation in mind.</h1>
           <p className="t-lead mt-5 text-n-600">
             A guided demonstration built around your sites, crews and approval process. See how Axtara connects the people on site with the people approving, costing and paying for the work.
           </p>
@@ -47,7 +46,7 @@ export default function DemoPage() {
                   <I className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-[15.5px] font-medium text-n-950"><span className="sr-only">Step {i + 1}: </span>{title}</h2>
+                  <h2 className="text-[15.5px] font-medium text-ink-950"><span className="sr-only">Step {i + 1}: </span>{title}</h2>
                   <p className="mt-1 text-[14.5px] leading-6 text-n-600">{body}</p>
                 </div>
               </li>

@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export function Eyebrow({ children, dark, className }: { children: ReactNode; dark?: boolean; className?: string }) {
   return (
-    <p className={cn("t-eyebrow flex items-center gap-2", dark ? "text-brand-200" : "text-brand-700", className)}>{children}</p>
+    <p className={cn("t-eyebrow flex items-center gap-2", dark ? "text-brand-200" : "text-brand-800", className)}>{children}</p>
   );
 }
 
@@ -29,8 +29,8 @@ export function SectionIntro({
   return (
     <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center [&>p:first-child]:justify-center" : "max-w-3xl", className)} data-reveal>
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
-      <As id={id} className={cn(As === "h1" ? "t-h1" : "t-h2", "mt-4", dark ? "text-white" : "text-n-950")}>{title}</As>
-      {lead && <p className={cn("t-lead mt-5", dark ? "text-white/70" : "text-n-600")}>{lead}</p>}
+      <As id={id} className={cn(As === "h1" ? "t-h1" : "t-h2", "mt-5", dark ? "text-white" : "text-ink-950")}>{title}</As>
+      {lead && <p className={cn("t-lead measure mt-5", dark ? "text-white/72" : "text-n-600", align === "center" && "mx-auto")}>{lead}</p>}
     </div>
   );
 }

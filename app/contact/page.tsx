@@ -30,7 +30,7 @@ export default function ContactPage() {
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <Eyebrow>Contact</Eyebrow>
-          <h1 className="t-h1 mt-4 text-n-950">Talk to the Axtara team.</h1>
+          <h1 className="t-h1 mt-4 text-ink-950">Talk to the Axtara team.</h1>
           <p className="t-lead mt-5 text-n-600">Send us a message and the right person will reply by email.</p>
 
           {emails.length > 0 && (
@@ -38,7 +38,7 @@ export default function ContactPage() {
               {emails.map((e) => (
                 <div key={e.label} className="flex gap-4 text-[15px]">
                   <dt className="w-20 text-n-500">{e.label}</dt>
-                  <dd><a href={`mailto:${e.value}`} className="font-medium text-brand-700 underline-offset-4 hover:underline">{e.value}</a></dd>
+                  <dd><a href={`mailto:${e.value}`} className="font-medium text-brand-800 underline-offset-4 hover:underline">{e.value}</a></dd>
                 </div>
               ))}
             </dl>
@@ -49,7 +49,7 @@ export default function ContactPage() {
               <li key={r.href}>
                 <Link href={r.href} className="group flex items-start justify-between gap-4 py-4">
                   <span>
-                    <span className="block text-[15.5px] font-medium text-n-950">{r.title}</span>
+                    <span className="block text-[15.5px] font-medium text-ink-950">{r.title}</span>
                     <span className="mt-0.5 block text-[14px] text-n-600">{r.body}</span>
                   </span>
                   <ArrowRight className="mt-1 size-4 shrink-0 text-n-400 transition-transform group-hover:translate-x-0.5 group-hover:text-brand-600" aria-hidden="true" />

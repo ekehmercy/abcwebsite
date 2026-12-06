@@ -101,9 +101,9 @@ export function DemoAgenda() {
   ];
 
   return (
-    <div className="rounded-xl bg-white p-6 shadow-[0_0_0_1px_var(--n-150)]">
-      <p className="text-[13px] font-medium text-brand-700">Your demo agenda</p>
-      <h2 className="mt-1.5 text-[18px] font-semibold tracking-[-0.01em] text-n-950">
+    <div className="rounded-[8px] bg-white p-6 shadow-[0_0_0_1px_var(--n-150)]">
+      <p className="text-[13px] font-medium text-brand-800">Your demo agenda</p>
+      <h2 className="mt-1.5 text-[18px] font-semibold tracking-[-0.01em] text-ink-950">
         {v.company ? `What we'll focus on for ${v.company}` : "What we'll focus on in your demo"}
       </h2>
       <ul className="mt-4 space-y-3" aria-live="polite">

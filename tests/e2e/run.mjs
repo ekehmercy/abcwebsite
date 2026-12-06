@@ -104,23 +104,23 @@ await check("mega menu opens with keyboard, Escape closes and returns focus", as
 });
 
 await check("product explorer tabs switch panel and support arrow keys", async () => {
-  const list = page.getByRole("tablist", { name: "Product areas" });
-  const tab = list.getByRole("tab", { name: "Payroll", exact: true });
+  const list = page.getByRole("tablist", { name: "Product capabilities" });
+  const tab = list.getByRole("tab", { name: "Payroll Preparation", exact: true });
   await tab.click();
   assert((await tab.getAttribute("aria-selected")) === "true", "tab not selected");
   await page.keyboard.press("ArrowRight");
   const sel = await list.locator("[aria-selected=true]").innerText();
-  assert(sel.includes("Handover"), `arrow key moved to "${sel}"`);
+  assert(sel.includes("Reporting"), `arrow key moved to "${sel}"`);
 });
 
-await check("fragmented → connected toggle works", async () => {
-  const btn = page.getByRole("button", { name: "With Axtara" });
-  await btn.click();
-  assert((await btn.getAttribute("aria-pressed")) === "true", "not pressed");
-  await page.getByText(/One record moves from the site/).waitFor();
+await check("workday story is labelled as illustrative and links to the tour", async () => {
+  await page.getByRole("heading", { name: /From the first site check/ }).waitFor();
+  await page.getByText(/An illustrative day on a fictional commercial project/).waitFor();
+  assert((await page.getByRole("link", { name: "Take the product tour" }).getAttribute("href")) === "/tour", "tour link");
 });
 
-await check("journey next / previous / restart controls", async () => {
+await check("journey next / previous / restart controls (platform overview)", async () => {
+  await page.goto(BASE + "/platform", { waitUntil: "networkidle" });
   await page.locator("#journey").scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Restart walkthrough" }).click();
   await page.getByRole("button", { name: "Next step" }).click();
@@ -174,7 +174,7 @@ await check("mobile navigation drawer opens, traps focus, closes on Escape", asy
 });
 
 await check("interactive product demos respond like the application", async () => {
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/platform", { waitUntil: "networkidle" });
   const j = page.locator("#journey");
   await j.scrollIntoViewIfNeeded();
   await j.getByRole("button", { name: "Restart walkthrough" }).click();
@@ -203,8 +203,9 @@ await check("interactive product demos respond like the application", async () =
   }
   await j.getByRole("button", { name: "Approve and prepare schedule" }).click();
   await j.getByText("Schedule ready for your payroll provider").waitFor();
-  const ex = page.locator("section[aria-labelledby=explore-title]");
-  await ex.getByRole("tab", { name: "Costs" }).click();
+  // The expenses screen is the product preview on its own platform page.
+  await page.goto(BASE + "/platform/expenses", { waitUntil: "networkidle" });
+  const ex = page.locator("section[aria-labelledby=feature-title]");
   await ex.getByRole("button", { name: /Formwork release agent/ }).click();
   await ex.getByRole("button", { name: "Approve", exact: true }).click();
   await ex.getByText("Approved · added to project cost").waitFor();

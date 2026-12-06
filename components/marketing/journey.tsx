@@ -85,13 +85,13 @@ export function Journey({ steps, visuals }: { steps: JourneyStep[]; visuals: Rea
                 <span
                   className={cn(
                     "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold tabular-nums transition-colors",
-                    k === i ? "bg-brand-600 text-white" : k < i ? "bg-brand-100 text-brand-700" : "bg-n-100 text-n-500",
+                    k === i ? "bg-brand-600 text-white" : k < i ? "bg-brand-100 text-brand-800" : "bg-n-100 text-n-500",
                   )}
                 >
                   {k + 1}
                 </span>
                 <span className="min-w-0">
-                  <span className={cn("block text-[15px] font-medium leading-6", k === i ? "text-n-950" : "text-n-600")}>{st.title}</span>
+                  <span className={cn("block text-[15px] font-medium leading-6", k === i ? "text-ink-950" : "text-n-600")}>{st.title}</span>
                   <span className="block text-[13px] text-n-500">{st.actor}</span>
                   {k === i && (
                     <span className="relative mt-2 block h-0.5 w-full overflow-hidden rounded-full bg-n-100">
@@ -113,11 +113,11 @@ export function Journey({ steps, visuals }: { steps: JourneyStep[]; visuals: Rea
       <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[14px] text-n-600" aria-live="polite">
-            <span className="font-medium text-n-950">Step {i + 1} of {n}</span> · {s.person}
+            <span className="font-medium text-ink-950">Step {i + 1} of {n}</span> · {s.person}
             {s.app && <span className="ml-2 rounded-[5px] bg-brand-50 px-1.5 py-0.5 text-[12px] font-medium text-brand-800">{s.app}</span>}
           </p>
           <div className="flex items-center gap-1.5">
-            <button type="button" onClick={() => userGo(i - 1)} disabled={i === 0} className="inline-flex size-9 items-center justify-center rounded-md bg-white text-n-700 shadow-[0_0_0_1px_var(--n-200)] hover:text-n-950 disabled:opacity-40" aria-label="Previous step">
+            <button type="button" onClick={() => userGo(i - 1)} disabled={i === 0} className="inline-flex size-9 items-center justify-center rounded-md bg-white text-n-700 shadow-[0_0_0_1px_var(--n-200)] hover:text-ink-950 disabled:opacity-40" aria-label="Previous step">
               <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
             <button
@@ -130,22 +130,22 @@ export function Journey({ steps, visuals }: { steps: JourneyStep[]; visuals: Rea
                   track("product_tour_started", { source: "journey-play" });
                 }
               }}
-              className="inline-flex size-9 items-center justify-center rounded-md bg-white text-n-700 shadow-[0_0_0_1px_var(--n-200)] hover:text-n-950"
+              className="inline-flex size-9 items-center justify-center rounded-md bg-white text-n-700 shadow-[0_0_0_1px_var(--n-200)] hover:text-ink-950"
               aria-label={playing ? "Pause walkthrough" : "Play walkthrough"}
             >
               {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
             </button>
-            <button type="button" onClick={() => userGo(i + 1)} disabled={i === n - 1} className="inline-flex size-9 items-center justify-center rounded-md bg-white text-n-700 shadow-[0_0_0_1px_var(--n-200)] hover:text-n-950 disabled:opacity-40" aria-label="Next step">
+            <button type="button" onClick={() => userGo(i + 1)} disabled={i === n - 1} className="inline-flex size-9 items-center justify-center rounded-md bg-white text-n-700 shadow-[0_0_0_1px_var(--n-200)] hover:text-ink-950 disabled:opacity-40" aria-label="Next step">
               <ChevronRight className="size-4" aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => userGo(0)} className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-medium text-n-600 hover:bg-n-100 hover:text-n-950" aria-label="Restart walkthrough">
+            <button type="button" onClick={() => userGo(0)} className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-medium text-n-600 hover:bg-n-100 hover:text-ink-950" aria-label="Restart walkthrough">
               <RotateCcw className="size-3.5" aria-hidden="true" />Restart
             </button>
           </div>
         </div>
 
-        <div className="relative mt-4 flex min-h-[460px] flex-col justify-center overflow-hidden rounded-2xl bg-n-100/70 p-3 shadow-[inset_0_0_0_1px_var(--n-150)] sm:p-6 lg:min-h-[600px]">
-          <div className="grid-lines pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="relative mt-4 flex min-h-[460px] flex-col justify-center overflow-hidden rounded-[8px] bg-n-100/70 p-3 shadow-[inset_0_0_0_1px_var(--n-150)] sm:p-6 lg:min-h-[600px]">
+          
           {visuals.map((v, k) => (
             <div key={k} hidden={k !== i} className={cn("relative", k === i && "anim-fade")}>
               {visited.has(k) ? v : null}

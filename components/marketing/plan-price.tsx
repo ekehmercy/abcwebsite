@@ -20,7 +20,7 @@ export function PlanPrice({ plan, rateCards, compact, className }: { plan: PlanI
   if (!rates || !isBaseAllowance(rates)) {
     return (
       <div className={className}>
-        <p className={cn("font-semibold tracking-[-0.02em] text-n-950", compact ? "text-[18px]" : "text-[26px]")}>Quoted in {region.currency.code}</p>
+        <p className={cn("font-semibold tracking-[-0.02em] text-ink-950", compact ? "text-[18px]" : "text-[26px]")}>Quoted in {region.currency.code}</p>
         {!compact && <p className="mt-1 text-[13px] text-n-500">Priced for {region.name} on request.</p>}
       </div>
     );
@@ -30,7 +30,7 @@ export function PlanPrice({ plan, rateCards, compact, className }: { plan: PlanI
     <div className={className}>
       <p className="flex items-baseline gap-1.5">
         {rates.indicative && <span className="text-[13px] font-medium text-n-500">From</span>}
-        <span className={cn("font-semibold tabular-nums tracking-[-0.03em] text-n-950", compact ? "text-[22px]" : "text-[32px]")}>{money(rates.baseMonthly)}</span>
+        <span className={cn("font-semibold tabular-nums tracking-[-0.03em] text-ink-950", compact ? "text-[22px]" : "text-[32px]")}>{money(rates.baseMonthly)}</span>
         <span className="text-[13.5px] text-n-500">/ month</span>
       </p>
       {compact ? (

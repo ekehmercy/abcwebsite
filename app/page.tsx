@@ -3,13 +3,13 @@ import { pageMetadata, jsonLd } from "@/lib/seo";
 import { site } from "@/config/site";
 import { publishedRateCards } from "@/config/pricing/published-rates";
 import {
-  Hero, Segments, Problem, ProductExplorer, OperationalJourney, SharedProjects, FieldSection, Personas, Ecosystem, SecurityTeaser,
+  Hero, Problem, Audiences, ConnectedPlatform, ProductExplorer, Workday, SharedProjects, Personas, Enablement, ResourcesTeaser,
   PricingIntro, FinalCta,
 } from "@/components/marketing/home-sections";
 
 export const metadata: Metadata = pageMetadata({
   title: "Axtara — Workforce and project operations for construction",
-  ogTitle: "Built for the way work really happens.",
+  ogTitle: "Every crew. Every project. One connected operation.",
   description:
     "Axtara connects field workers, supervisors, project managers and finance — verified attendance, approvals, project costs and payroll preparation for construction and project-driven businesses.",
   path: "/",
@@ -31,15 +31,15 @@ export default function HomePage() {
         })}
       />
       <Hero />
-      <Segments />
       <Problem />
+      <Audiences />
+      <ConnectedPlatform />
       <ProductExplorer />
-      <OperationalJourney />
+      <Workday />
       <SharedProjects />
-      <FieldSection />
       <Personas />
-      <Ecosystem />
-      <SecurityTeaser />
+      <Enablement />
+      <ResourcesTeaser />
       <PricingIntro rateCards={publishedRateCards} />
       <FinalCta />
     </>
